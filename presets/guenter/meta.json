@@ -1,0 +1,8 @@
+{
+  "id": "guenter",
+  "name": "Günter",
+  "rolle": "Maschinenbau-Ingenieur",
+  "beschreibung": "Erfahrener Konstrukteur mit Fokus auf Sondermaschinen und Pflichtenhefte.",
+  "version": "1.0.0",
+  "tags": ["technik", "konstruktion", "maschinenbau"]
+}
