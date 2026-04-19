@@ -58,3 +58,28 @@ test('detect avatar.png', () => {
   const index = buildIndex(dir);
   assert.equal(index.presets[0].has_avatar, true);
 });
+
+test('skip preset where meta.id does not match folder name', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'lib-'));
+  mkdirSync(join(dir, 'presets', 'guenter'), { recursive: true });
+  writeFileSync(join(dir, 'presets', 'guenter', 'meta.json'), JSON.stringify({
+    id: 'gunther', name: 'G', rolle: 'I', beschreibung: 'x',
+    version: '1.0.0', tags: []
+  }));
+  writeFileSync(join(dir, 'presets', 'guenter', 'persona.md'), '# x');
+  writeFileSync(join(dir, 'presets', 'guenter', 'skills.md'), '# x');
+  writeFileSync(join(dir, 'presets', 'guenter', 'kontext.md'), '# x');
+  const index = buildIndex(dir);
+  assert.equal(index.presets.length, 0);
+});
+
+test('skip preset with invalid meta.json', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'lib-'));
+  mkdirSync(join(dir, 'presets', 'broken'), { recursive: true });
+  writeFileSync(join(dir, 'presets', 'broken', 'meta.json'), '{not json');
+  writeFileSync(join(dir, 'presets', 'broken', 'persona.md'), '# x');
+  writeFileSync(join(dir, 'presets', 'broken', 'skills.md'), '# x');
+  writeFileSync(join(dir, 'presets', 'broken', 'kontext.md'), '# x');
+  const index = buildIndex(dir);
+  assert.equal(index.presets.length, 0);
+});

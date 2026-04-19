@@ -35,6 +35,11 @@ export function buildIndex(repoDir) {
       continue;
     }
 
+    if (meta.id !== entry) {
+      console.warn(`skip ${entry}: meta.id "${meta.id}" doesn't match folder name`);
+      continue;
+    }
+
     presets.push({
       id: meta.id,
       name: meta.name,
