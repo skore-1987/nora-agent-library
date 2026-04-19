@@ -1,0 +1,19 @@
+{
+  "version": "2026-04-19",
+  "presets": [
+    {
+      "id": "guenter",
+      "name": "Günter",
+      "rolle": "Maschinenbau-Ingenieur",
+      "beschreibung": "Erfahrener Konstrukteur mit Fokus auf Sondermaschinen und Pflichtenhefte.",
+      "version": "1.0.0",
+      "tags": [
+        "technik",
+        "konstruktion",
+        "maschinenbau"
+      ],
+      "path": "presets/guenter/",
+      "has_avatar": false
+    }
+  ]
+}
