@@ -1,0 +1,8 @@
+{
+  "name": "nora-agent-library",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-library-index.js"
+  }
+}
